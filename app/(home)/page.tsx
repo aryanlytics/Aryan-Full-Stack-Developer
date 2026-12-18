@@ -4,11 +4,11 @@ import GridPage from "@/components/homepage/grid/page"
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen text-black">
+    <div className="min-h-screen text-black ">
       
       
       {/* Section A - Hero: min 1 screen height */}
-      <section className="md:h-screen h-[200dvh] ">
+      <section className="md:h-screen h-[400dvh] ">
         
           <GridPage/>
         
