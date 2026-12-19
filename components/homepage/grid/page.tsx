@@ -19,22 +19,23 @@ const SacramentoFont = Sacramento({
   subsets: ["latin"],
   weight: ["400"], // Extra bold for a striking logo effect
 });
+const images = [
+  "/images/img2.jpg",
+  "/images/img3.jpg",
+  "/images/img4.jpg",
+];
 
 export default function GridPage() {
-  const images = [
-    "/images/img2.jpg",
-    "/images/img3.jpg",
-    "/images/img4.jpg",
-  ];
-  const [currentIndex, setCurrentIndex] = useState(0);
+  //const [currentIndex, setCurrentIndex] = useState(0);
 
-  useEffect(() => {
+  {/*useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);
     }, 5000); // Change image every 3 seconds
 
     return () => clearInterval(interval);
-  }, []);
+  }, );
+  */}
 
 
   return (
@@ -52,13 +53,14 @@ export default function GridPage() {
             <div className=" h-full w-full ">
               <Image
                 fill
-                src={images[currentIndex]}
-                alt={`Slide ${currentIndex + 1}`}
+                src= "/images/img2.jpg" //{images[currentIndex]}
+                alt= "Muhammad Aryan" //{`Slide ${currentIndex + 1}`}
                 className="object-cover object-center transition-opacity duration-1000"
                 priority
                 sizes="100vw"
               />
             </div>
+            
             {/* Name And Role on top */}
             <div className="absolute flex flex-col bottom-4 left-4">
               <h1 className={`font-semibold text-xl text-[#F3EEE3] tracking-tight leading-none `}>
