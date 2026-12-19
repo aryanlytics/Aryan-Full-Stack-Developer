@@ -7,7 +7,7 @@ export default function Mainimg () {
         fill
         src= "/images//muhammad-aryan.png"
         alt= "Muhammad Aryan"
-        className="object-contain object-center bg-yellow-800"
+        className="object-contain object-center drop-shadow-[0_0_20px_rgba(0,0,0,0.5)] "
         priority
         
        
