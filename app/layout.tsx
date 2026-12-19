@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased box-border`}
     >
-      <body className="min-h-full bg-[#FAFAFA] text-[#000000] md:px-5 lg:px-10 px-1 box-border" suppressHydrationWarning>
+      <body className="h-full bg-[#FAFAFA] text-[#000000] md:px-5 lg:px-10 px-1 box-border" suppressHydrationWarning>
         <Preloader/>
         {children}
       </body>
