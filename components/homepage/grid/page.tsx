@@ -73,15 +73,7 @@ export default function GridPage() {
 
         <div className="hidden lg:block col-span-1 row-span-5 rounded-4xl relative overflow-hidden drop-shadow-[0_0_50px_rgba(0,0,0,0.5)] ">
           
-            <Image
-                fill
-                src="/images/muhammad-aryan.png"
-                alt="Muhammad Aryan"
-                className="object-contain object-center"
-                priority
-                sizes="(max-width: 768px) 90vw, 33vw"
-                quality={90}
-            />
+            
         </div>
         <div className="hidden lg:block col-span-1 row-span-3 bg-[#FDFDFD] rounded-4xl relative overflow-hidden p-3  drop-shadow-[0_0_15px_rgba(0,0,0,0.5)] border border-[#E4E4E4]">Mindset</div>
         <div className="hidden lg:block col-span-1 row-span-2 bg-[#FDFDFD] rounded-4xl relative overflow-hidden  border border-[#E4E4E4]"> intro video

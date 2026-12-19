@@ -8,15 +8,31 @@ import Mainimg from "@/components/homepage/mainimage/mainimg";
 
 export default function HomePage() {
   return (
-    <div className="lg:h-[500vh] w-full ">
+    <div className="h-screen w-full ">
       
       
       
-      {/* Section A - Hero: min 1 screen height */}
-      <section className="relative h-screen  bg-amber-600 ">
-        <div className="bg-red-500 h-[200vh] relative">
-          <h1 className="sticky top-0 ">Hhhhhh</h1>
-          <Mainimg/>
+      {/* SECTION A - Sticky Image Hero */}
+      <section className="relative min-h-screen w-full bg-amber-600 overflow-visible ">
+        {/* Sticky container: sticks for 200vh of scroll */}
+        <div className="sticky top-0 h-[200vh] w-full relative bg-purple-600 overflow-hidden">
+          <h1 className="text-[180px] md:text-[280px] lg:text-[310px]  font-instrument-serif font-black tracking-tighter text-[#EA4E1C] leading-none select-none">ENGINEER</h1>
+          <h1
+              className="text-[180px] md:text-[280px] lg:text-[310px] font-black tracking-tighter text-transparent leading-none select-none"
+              style={{ WebkitTextStroke: "2px #EA4E1C" }}
+            >
+              ENGINEER
+            </h1>
+          
+          <div className="absolute inset-0 w-full h-full">
+            <Mainimg />
+          </div>
+
+          {/* Scrolling content - grid scrolls over the sticky image */}
+          <div className="h-screen">
+
+          <GridPage />
+          </div>
         </div>
         
         
