@@ -43,8 +43,8 @@ export default function GridPage() {
     grid grid-cols-2 grid-rows-14 
     md:grid-cols-3  md:grid-rows-10 
     lg:grid-cols-3 lg:grid-rows-5    
-    py-2 md:py-5 lg:py-10 
-    md:px-5 lg:px-10     
+    py-2 md:py-5 lg:py-9 
+    md:px-5 lg:px-9     
     gap-2 md:gap-4 lg:gap-5 
     "
     >
