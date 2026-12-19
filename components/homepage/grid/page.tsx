@@ -1,6 +1,42 @@
+"use client";
+
 import Image from "next/image";
+import { useState, useEffect } from "react";
+import { Sacramento, Montserrat } from "next/font/google";
+
+
+const MontserratFont = Montserrat({
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
+const MontserratFonts = Montserrat({
+  subsets: ["latin"],
+  weight: ["300"],
+});
+
+const SacramentoFont = Sacramento({
+  subsets: ["latin"],
+  weight: ["400"], // Extra bold for a striking logo effect
+});
 
 export default function GridPage() {
+  const images = [
+    "/images/img2.jpg",
+    "/images/img3.jpg",
+    "/images/img4.jpg",
+  ];
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 5000); // Change image every 3 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+
   return (
     <div className="min-h-full w-full 
     grid grid-cols-2 grid-rows-14 
@@ -9,13 +45,32 @@ export default function GridPage() {
     py-2 md:py-5 lg:py-10 
     md:px-5 lg:px-10     
     gap-2 md:gap-4 lg:gap-5 
-    bg-blue-500"
+    "
     >
         {/* Desktop first strategy: Mobile Hidden, Desktop Visible */}
-        <div className="hidden lg:block col-span-1 row-span-2 bg-amber-300 rounded-4xl relative overflow-hidden">
-            <div className="bg-amber-600 h-full w-full">jjj</div>
+        <div className="hidden lg:block col-span-1 row-span-2 rounded-4xl relative overflow-hidden drop-shadow-[0_0_15px_rgba(0,0,0,0.5)] border border-[#E4E4E4]">
+            <div className=" h-full w-full ">
+              <Image
+                fill
+                src={images[currentIndex]}
+                alt={`Slide ${currentIndex + 1}`}
+                className="object-cover object-center transition-opacity duration-1000"
+                priority
+                sizes="100vw"
+              />
+            </div>
+            {/* Name And Role on top */}
+            <div className="absolute flex flex-col bottom-4 left-4">
+              <h1 className={`font-semibold text-xl text-[#F3EEE3] tracking-tight leading-none `}>
+                I design for the <span className="text-[#EA4E1C]">failure,</span><br />
+                then build <span className="text-[#EA4E1C]">apps</span> &<br />
+                systems.
+              </h1>           
+            </div>
         </div>
-        <div className="hidden lg:block col-span-1 row-span-5 bg-amber-300 rounded-4xl relative overflow-hidden">
+
+        <div className="hidden lg:block col-span-1 row-span-5 rounded-4xl relative overflow-hidden drop-shadow-[0_0_50px_rgba(0,0,0,0.5)] ">
+          
             <Image
                 fill
                 src="/images/muhammad-aryan.png"
@@ -26,8 +81,8 @@ export default function GridPage() {
                 quality={90}
             />
         </div>
-        <div className="hidden lg:block col-span-1 row-span-3 bg-amber-300 rounded-4xl relative overflow-hidden p-3">Mindset</div>
-        <div className="hidden lg:block col-span-1 row-span-2 bg-amber-300 rounded-4xl relative overflow-hidden"> intro video
+        <div className="hidden lg:block col-span-1 row-span-3 bg-[#FDFDFD] rounded-4xl relative overflow-hidden p-3  drop-shadow-[0_0_15px_rgba(0,0,0,0.5)] border border-[#E4E4E4]">Mindset</div>
+        <div className="hidden lg:block col-span-1 row-span-2 bg-[#FDFDFD] rounded-4xl relative overflow-hidden  border border-[#E4E4E4]"> intro video
              {/*<video
             
             autoPlay
@@ -41,7 +96,7 @@ export default function GridPage() {
             <source src="/videos/demo.mp4" type="video/mp4" />
           </video>*/}
         </div>
-        <div className="hidden lg:block col-span-1 row-span-2 bg-amber-300 rounded-4xl relative overflow-hidden p-3">Product video
+        <div className="hidden lg:block col-span-1 row-span-2 bg-[#FDFDFD] rounded-4xl relative overflow-hidden p-3 border border-[#E4E4E4]">Product video
             {/*<video
             
             autoPlay
@@ -55,7 +110,7 @@ export default function GridPage() {
             <source src="/videos/demo.mp4" type="video/mp4" />
           </video>*/}
         </div>
-        <div className="hidden lg:block col-span-1 row-span-1 bg-amber-300 rounded-4xl relative overflow-hidden p-3">Text</div>
+        <div className="hidden lg:block col-span-1 row-span-1 bg-[#FDFDFD] rounded-4xl relative overflow-hidden p-3  border border-[#E4E4E4]">Text</div>
         
         
     </div>

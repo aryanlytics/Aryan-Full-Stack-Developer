@@ -1,4 +1,6 @@
 // app/(home)/page.tsx
+
+"use client"
 import GridPage from "@/components/homepage/grid/page"
 
 

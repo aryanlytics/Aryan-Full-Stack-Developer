@@ -1,6 +1,11 @@
 import Image from "next/image";
 
+
+
+
 export default function GridPage() {
+
+
   return (
     <div className="min-h-full w-full grid grid-cols-2 md:grid-cols-3 grid-rows-14 md:grid-rows-5 py-5 md:py-10 gap-5 bg-blue-500 md:px-5 lg:px-10">
       <div className=" bg-amber-500 row-span-1 col-span-2 md:col-span-1 md:row-span-2 rounded-4xl relative overflow-hidden">
