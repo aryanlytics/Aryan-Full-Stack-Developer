@@ -1,203 +1,186 @@
 "use client";
-/**
- * Note: Use position fixed according to your needs
- * Desktop navbar is better positioned at the bottom
- * Mobile navbar is better positioned at bottom right.
- **/
 
-import { cn } from "@/lib/utils";
-
-import Link from "next/link";
+import React, { useRef } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import {
-  AnimatePresence,
-  MotionValue,
   motion,
+  MotionValue,
   useMotionValue,
   useSpring,
   useTransform,
 } from "motion/react";
+import type { MotionProps } from "motion/react";
 
-import { useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
-export const FloatingDock = ({
-  items,
-  desktopClassName,
-  mobileClassName,
-}: {
-  items: { title: string; icon: React.ReactNode; href: string }[];
-  desktopClassName?: string;
-  mobileClassName?: string;
-}) => {
-  return (
-    <>
-      <FloatingDockDesktop items={items} className={desktopClassName} />
-      <FloatingDockMobile items={items} className={mobileClassName} />
-    </>
-  );
-};
-
-const FloatingDockMobile = ({
-  items,
-  className,
-}: {
-  items: { title: string; icon: React.ReactNode; href: string }[];
+export interface DockProps extends VariantProps<typeof dockVariants> {
   className?: string;
-}) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className={cn("relative block md:hidden", className)}>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            layoutId="nav"
-            className="absolute inset-x-0 bottom-full mb-2 flex flex-col gap-2"
-          >
-            {items.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                exit={{
-                  opacity: 0,
-                  y: 10,
-                  transition: {
-                    delay: idx * 0.05,
-                  },
-                }}
-                transition={{ delay: (items.length - 1 - idx) * 0.05 }}
-              >
-                <Link
-                  href={item.href}
-                  key={item.title}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-50 dark:bg-neutral-900 outline-none focus:outline-none focus-visible:outline-none transition-all duration-400 hover:scale-108 hover:bg-gray-200 dark:hover:bg-neutral-800"
-                >
-                  <div className="h-4 w-4">{item.icon}</div>
-                </Link>
-              </motion.div>
-            ))}
-          </motion.div>
+  separatorAfter?: number;
+  direction?: "top" | "middle" | "bottom";
+  iconSize?: number;
+  iconMagnification?: number;
+  iconDistance?: number;
+  disableMagnification?: boolean;
+  children: React.ReactNode;
+}
+
+const dockVariants = cva(
+  "mx-auto flex h-[58px] sm:h-[72px] w-max justify-center gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 backdrop-blur-xl md:px-4",
+);
+
+const Dock = React.forwardRef<HTMLDivElement, DockProps>(
+  (
+    {
+      className,
+      children,
+      separatorAfter,
+      direction = "middle",
+      iconSize,
+      iconMagnification,
+      iconDistance,
+      disableMagnification,
+      ...props
+    },
+    ref,
+  ) => {
+    const mouseX = useMotionValue(Infinity);
+
+    const renderChildren = () => {
+      let dockIconIndex = 0;
+      return React.Children.map(children, (child) => {
+        if (
+          React.isValidElement(child) &&
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (child as any).type === DockIcon
+        ) {
+          const hasSeparator =
+            separatorAfter !== undefined && dockIconIndex === separatorAfter - 1;
+
+          const element = child as React.ReactElement<DockIconProps>;
+          const cloned = React.cloneElement(element, {
+            ...element.props,
+            mouseX: mouseX,
+            size: element.props.size ?? iconSize,
+            magnification: element.props.magnification ?? iconMagnification,
+            distance: element.props.distance ?? iconDistance,
+            disableMagnification:
+              element.props.disableMagnification ?? disableMagnification,
+          });
+
+          dockIconIndex++;
+
+          return (
+            <React.Fragment key={dockIconIndex}>
+              {hasSeparator && (
+                <div
+                  className="w-[2.5px] h-10 bg-[#DDDDDD]/40 dark:bg-[#989A9D]/40 mx-2"
+                />
+              )}
+              {cloned}
+            </React.Fragment>
+          );
+        }
+        return child;
+      });
+    };
+
+    return (
+      <motion.div
+        ref={ref}
+        onMouseMove={(e) => mouseX.set(e.pageX)}
+        onMouseLeave={() => mouseX.set(Infinity)}
+        {...props}
+        className={cn(
+          dockVariants({ className }),
+          {
+            "items-start": direction === "top",
+            "items-center": direction === "middle",
+            "items-end": direction === "bottom",
+          },
         )}
-      </AnimatePresence>
-      
-    </div>
-  );
-};
+      >
+        {renderChildren()}
+      </motion.div>
+    );
+  },
+);
 
-const FloatingDockDesktop = ({
-  items,
-  className,
-}: {
-  items: { title: string; icon: React.ReactNode; href: string }[];
+Dock.displayName = "Dock";
+
+export interface DockIconProps extends Omit<
+  MotionProps & React.HTMLAttributes<HTMLAnchorElement>,
+  "children"
+> {
+  size?: number;
+  magnification?: number;
+  disableMagnification?: boolean;
+  distance?: number;
+  mouseX?: MotionValue<number>;
   className?: string;
-}) => {
-  const mouseX = useMotionValue(Infinity);
-  return (
-    <motion.div
-      onMouseMove={(e) => mouseX.set(e.pageX)}
-      onMouseLeave={() => mouseX.set(Infinity)}
-      className={cn(
-        "mx-auto hidden h-16 items-end gap-4 rounded-full bg-[#111111] border dark:border-black/20 px-3 pb-3 md:flex dark:bg-[#FFFFFF]/10",
-        className,
-      )}
-    >
-      {items.map((item) => (
-        <IconContainer mouseX={mouseX} key={item.title} {...item} />
-      ))}
-    </motion.div>
-  );
-};
+  children?: React.ReactNode;
+  href?: string;
+  title?: string;
+  target?: string;
+}
 
-function IconContainer({
+const DEFAULT_SIZE = 40;
+const DEFAULT_MAGNIFICATION = 60;
+const DEFAULT_DISTANCE = 140;
+const DEFAULT_DISABLE_MAGNIFICATION = false;
+
+const DockIcon = ({
+  size = DEFAULT_SIZE,
+  magnification = DEFAULT_MAGNIFICATION,
+  disableMagnification = DEFAULT_DISABLE_MAGNIFICATION,
+  distance = DEFAULT_DISTANCE,
   mouseX,
-  title,
-  icon,
+  className,
+  children,
   href,
-}: {
-  mouseX: MotionValue;
-  title: string;
-  icon: React.ReactNode;
-  href: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
+  title,
+  ...props
+}: DockIconProps) => {
+  const ref = useRef<HTMLAnchorElement | null>(null);
+  const padding = Math.max(6, size * 0.2);
+  const defaultMouseX = useMotionValue(Infinity);
 
-  const distance = useTransform(mouseX, (val) => {
+  const distanceCalc = useTransform(mouseX ?? defaultMouseX, (val: number) => {
     const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-
     return val - bounds.x - bounds.width / 2;
   });
 
-  const widthTransform = useTransform(distance, [-150, 0, 150], [40, 75, 40]);
-  const heightTransform = useTransform(distance, [-150, 0, 150], [40, 75, 40]);
+  const targetSize = disableMagnification ? size : magnification;
 
-  const widthTransformIcon = useTransform(
-    distance,
-    [-150, 0, 150],
-    [20, 40, 20],
-  );
-  const heightTransformIcon = useTransform(
-    distance,
-    [-150, 0, 150],
-    [20, 40, 20],
+  const sizeTransform = useTransform(
+    distanceCalc,
+    [-distance, 0, distance],
+    [size, targetSize, size],
   );
 
-  const width = useSpring(widthTransform, {
+  const scaleSize = useSpring(sizeTransform, {
     mass: 0.1,
     stiffness: 150,
     damping: 12,
   });
-  const height = useSpring(heightTransform, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-
-  const widthIcon = useSpring(widthTransformIcon, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-  const heightIcon = useSpring(heightTransformIcon, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-
-  const [hovered, setHovered] = useState(false);
 
   return (
-    <Link
+    <motion.a
       href={href}
-      className="outline-none focus:outline-none focus-visible:outline-none"
+      ref={ref}
+      style={{ width: scaleSize, height: scaleSize, padding }}
+      className={cn(
+        "flex aspect-square cursor-pointer items-center justify-center rounded-full transition-colors duration-200",
+        "hover:bg-[#DDDDDD]",
+        className,
+      )}
+      {...props}
+      aria-label={title}
     >
-      <motion.div
-        ref={ref}
-        style={{ width, height }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="relative flex aspect-square items-center justify-center rounded-full bg-gray-200 dark:bg-gray-300/40"
-      >
-        <AnimatePresence>
-          {hovered && (
-            <motion.div
-              initial={{ opacity: 0, y: 10, x: "-50%" }}
-              animate={{ opacity: 1, y: 0, x: "-50%" }}
-              exit={{ opacity: 0, y: 2, x: "-50%" }}
-              className="absolute -top-8 left-1/2 w-fit rounded-full border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs whitespace-pre text-neutral-200 dark:border-neutral-300 dark:bg-neutral-300 dark:text-black"
-            >
-              {title}
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <motion.div
-          style={{ width: widthIcon, height: heightIcon }}
-          className="flex items-center justify-center"
-        >
-          {icon}
-        </motion.div>
-      </motion.div>
-    </Link>
+      <div>{children}</div>
+    </motion.a>
   );
-}
+};
+
+DockIcon.displayName = "DockIcon";
+
+export { Dock, DockIcon, dockVariants };

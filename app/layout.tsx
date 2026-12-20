@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Preloader from "@/components/preloador/Preloader";
-import Navbar from "@/components/navbar/page";
-
+import Navbar from "@/components/navbar/navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,7 +17,17 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Aryan | Full Stack Developer",
   description: "I build software and AI workflows for businesses.",
-  keywords: ["Full Stack Developer", "Software Engineer", "AI Engineer", "Web Developer", "React", "Next.js", "TypeScript", "Node.js", "Muhammad Aryan"],
+  keywords: [
+    "Full Stack Developer",
+    "Software Engineer",
+    "AI Engineer",
+    "Web Developer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "Muhammad Aryan",
+  ],
   authors: [{ name: "Muhammad Aryan" }],
   creator: "Muhammad Aryan",
   publisher: "Muhammad Aryan",
@@ -36,7 +45,7 @@ export const metadata: Metadata = {
     description: "I build software and AI workflows for businesses.",
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: "/favicon.ico",
   },
 };
 
@@ -47,15 +56,22 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased box-border`}
     >
-      <body className="h-full bg-[#FAFAFA] text-[#000000] md:px-5 lg:px-5 px-1 box-border" suppressHydrationWarning>
-        <Preloader/>
-        
+      <body
+        className="h-full bg-[#FAFAFA] text-[#000000] md:px-5 lg:px-5 px-1 box-border"
+        suppressHydrationWarning
+      >
+        <Preloader />
+        <Navbar />
         {children}
       </body>
     </html>

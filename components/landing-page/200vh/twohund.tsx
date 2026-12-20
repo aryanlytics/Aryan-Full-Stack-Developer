@@ -6,8 +6,8 @@ export default function TwoHund() {
     <div className="h-full  md:block hidden">
       <div className="h-[200vh] w-full  relative overflow-visible">
         {/* Layer 1: Sticky Background Image */}
-        <div className="sticky top-0 h-screen w-full relative overflow-hidden pointer-events-none z-10">
-          <div className="absolute inset-0 w-full h-full">
+        <div className="sticky top-0 h-screen w-full  relative overflow-hidden pointer-events-none z-10">
+          <div className="absolute inset-0 w-fullh-full pt-5">
             <Mainimg />
           </div>
         </div>
