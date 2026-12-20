@@ -53,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="h-full bg-[#FAFAFA] text-[#000000] md:px-5 lg:px-5 px-1 box-border" suppressHydrationWarning>
         <Preloader/>
+        
         {children}
       </body>
     </html>
