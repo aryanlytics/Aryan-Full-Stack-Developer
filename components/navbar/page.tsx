@@ -10,32 +10,30 @@ const sacramento = Sacramento({
 
 export default function Navbar() {
   return (
-    <div className="fixed top-0 left-0 h-full w-20 bg-[#F3EEE3] flex flex-col z-50 pointer-events-auto mix-blend-difference">
-      {/* Top: Logo */}
-      <div className="pt-8 pb-8 px-2 flex items-center justify-center">
-        <h1 className={`${sacramento.className} text-2xl md:text-3xl text-black tracking-tight font-light`}>
+    <div className="hidden md:block h-screen w-full relative">
+      {/* Logo - fixed position, shrink-wrap width */}
+      <div
+        className="fixed top-0 left-0 z-119 w-full h-[8vh] md:h-[11vh] bg-linear-to-b from-[#EDE8E5]/80 to-transparent backdrop-blur-md pointer-events-none"
+        style={{
+          maskImage: "linear-gradient(to bottom, black 40%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, black 40%, transparent 100%)",
+        }}
+      ></div>
+      {/* THE LOGO */}
+      <div className="fixed top-2 left-4 pointer-events-none z-150 mix-blend-difference">
+        <h1
+          className={`${sacramento.className} text-2xl md:text-3xl transition-all duration-200 text-white tracking-tight`}
+        >
           Aryan
         </h1>
       </div>
 
-      {/* Middle: Dock with icons/pages */}
-      <div className="flex-1 flex flex-col items-center justify-center pt-4 px-2 space-y-4">
-        <Link href="/" className="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center text-black hover:bg-white transition-all duration-200">
-          <span className="text-sm">🏠</span>
-        </Link>
-        <Link href="/work" className="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center text-black hover:bg-white transition-all duration-200">
-          <span className="text-sm">💼</span>
-        </Link>
-        <Link href="/about" className="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center text-black hover:bg-white transition-all duration-200">
-          <span className="text-sm">👤</span>
-        </Link>
-        <Link href="/contact" className="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center text-black hover:bg-white transition-all duration-200">
-          <span className="text-sm">📧</span>
-        </Link>
+      {/* Dock Navigation - bottom */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-fuchsia-300">
+        {/* Dock will be placed here */}
+        
       </div>
-
-      {/* Bottom spacer */}
-      <div className="h-20" />
     </div>
   );
 }
