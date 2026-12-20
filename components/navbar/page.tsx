@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Sacramento } from "next/font/google";
+import { Dock, DockIcon } from "@/components/ui/dock";
 
 const sacramento = Sacramento({
   subsets: ["latin"],
@@ -30,9 +31,21 @@ export default function Navbar() {
       </div>
 
       {/* Dock Navigation - bottom */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-fuchsia-300">
-        {/* Dock will be placed here */}
-        
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+        <Dock iconSize={32} iconMagnification={48} iconDistance={140} direction="bottom">
+          <DockIcon href="/">
+            <span className="text-2xl">🏠</span>
+          </DockIcon>
+          <DockIcon href="/work">
+            <span className="text-2xl">💼</span>
+          </DockIcon>
+          <DockIcon href="/about">
+            <span className="text-2xl">👤</span>
+          </DockIcon>
+          <DockIcon href="/contact">
+            <span className="text-2xl">📧</span>
+          </DockIcon>
+        </Dock>
       </div>
     </div>
   );

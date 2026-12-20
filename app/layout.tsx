@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Preloader from "@/components/preloador/Preloader";
-
+import Navbar from "@/components/navbar/page";
+import { Dock, DockIcon } from "@/components/ui/dock";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Muhammad Aryan | Full Stack Developer",
     description: "I build software and AI workflows for businesses.",
+    type: "website",
     locale: "en_US",
     siteName: "Muhammad Aryan Portfolio",
   },
