@@ -1,15 +1,41 @@
 "use client";
 
-import Link from "next/link";
 import { Sacramento } from "next/font/google";
-import { Dock, DockIcon } from "@/components/ui/dock";
+import { CalendarIcon, HomeIcon, MailIcon, PencilIcon, HouseIcon } from "lucide-react"
+import { FloatingDock } from "@/components/ui/floating-dock";
+
 
 const sacramento = Sacramento({
   subsets: ["latin"],
   weight: ["400"],
 });
 
+
+
 export default function Navbar() {
+  const links = [
+    {
+      title: "Home",
+      icon: (
+        <HouseIcon className="h-full w-full text-neutral-550 dark:text-neutral-550" />
+      ),
+      href: "/",
+    },
+    {
+      title: "Product",
+      icon: (
+        <MailIcon className="h-full w-full text-neutral-550 dark:text-neutral-550" />
+      ),
+      href: "/product",
+    },
+    {
+      title: "Contact",
+      icon: (
+        <PencilIcon className="h-full w-full text-neutral-550 dark:text-neutral-550" />
+      ),
+      href: "/contact",
+    },
+  ];
   return (
     <div className="hidden md:block h-screen w-full relative">
       {/* Logo - fixed position, shrink-wrap width */}
@@ -32,20 +58,11 @@ export default function Navbar() {
 
       {/* Dock Navigation - bottom */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-        <Dock iconSize={32} iconMagnification={48} iconDistance={140} direction="bottom">
-          <DockIcon href="/">
-            <span className="text-2xl">🏠</span>
-          </DockIcon>
-          <DockIcon href="/work">
-            <span className="text-2xl">💼</span>
-          </DockIcon>
-          <DockIcon href="/about">
-            <span className="text-2xl">👤</span>
-          </DockIcon>
-          <DockIcon href="/contact">
-            <span className="text-2xl">📧</span>
-          </DockIcon>
-        </Dock>
+        <FloatingDock
+          items={links}
+          desktopClassName="bg-black/40 backdrop-blur-xl border border-white/10"
+          mobileClassName=""
+        />
       </div>
     </div>
   );
