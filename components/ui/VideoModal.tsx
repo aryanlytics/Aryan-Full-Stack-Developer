@@ -2,23 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-interface VideoModalProps {
-  videoUrl: string;
-  children: React.ReactNode;
-}
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
   useEffect(() => {
     const media = window.matchMedia(query);
-    if (media.matches !== matches) setMatches(media.matches);
     const listener = () => setMatches(media.matches);
     media.addEventListener("change", listener);
+    // Set initial value in a callback to avoid sync setState in effect
+    requestAnimationFrame(() => setMatches(media.matches));
     return () => media.removeEventListener("change", listener);
-  }, [matches, query]);
+  }, [query]);
   return matches;
 }
 
@@ -69,7 +64,7 @@ function VideoModalContent({ videoUrl, onClose }: { videoUrl: string; onClose: (
           title="Intro video"
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
-          className="w-[95%] h-[90%] m-auto rounded-2xl border-0"
+          className="w-[95%] h-[90%] m-auto rounded-2xl bg-black "
           referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>
@@ -86,7 +81,7 @@ export function VideoModal({ videoUrl, children }: { videoUrl: string; children:
       <button
         onClick={() => isDesktop && setOpen(true)}
         className={cn(
-          "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EA4E1C] text-white font-medium",
+          "inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#EA4E1C] text-white font-medium",
           "hover:bg-[#D94218] transition-colors cursor-pointer",
         )}
       >
