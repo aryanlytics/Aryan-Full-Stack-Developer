@@ -1,8 +1,9 @@
 import Image from "next/image";
-
+import DynamicSystems from "@/components/dynamic/DynamicSystems";
 export default function Mainimg () {
   return (
     <div className="relative w-full h-screen">
+      <DynamicSystems />
       <Image
         fill
         src= "/images//muhammad-aryan.png"
