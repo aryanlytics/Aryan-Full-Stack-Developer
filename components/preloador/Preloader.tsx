@@ -68,7 +68,7 @@ export default function Preloader() {
           {columns.map((col) => (
             <motion.div
               key={col.id}
-              className="h-full flex-1 bg-[#FF2F01] border-b border-r border-b-white/180 border-r-white/20 last:border-r-0"
+              className="h-full flex-1 bg-[#f64720] border-b border-r border-b-white/180 border-r-white/20 last:border-r-0"
               exit={{
                 y: "-100%",
                 transition: {
