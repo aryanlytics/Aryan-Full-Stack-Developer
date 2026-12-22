@@ -25,7 +25,7 @@ export interface DockProps extends VariantProps<typeof dockVariants> {
 }
 
 const dockVariants = cva(
-  "mx-auto flex h-[58px] sm:h-[72px] w-max justify-center gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/60 backdrop-blur-xl md:px-4",
+  "mx-auto flex h-[58px] sm:h-[72px] w-max justify-center gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAF5F1] backdrop-blur-xl md:px-4",
 );
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
@@ -73,7 +73,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
             <React.Fragment key={dockIconIndex}>
               {hasSeparator && (
                 <div
-                  className="w-[2.5px] h-10 bg-[#DDDDDD]/40 dark:bg-[#989A9D]/40 mx-2"
+                  className="w-[2.5px] h-10 bg-[#DDDDDD]/40 dark:bg-[#989A9D]/50 mx-2"
                 />
               )}
               {cloned}
