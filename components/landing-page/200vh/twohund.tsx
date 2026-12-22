@@ -1,9 +1,13 @@
-import GridPage from "@/components/landing-page/grid/page";
+import GridPage from "@/components/landing-page/grid/grid";
 import Mainimg from "@/components/landing-page/mainimage/mainimg";
+import WaveDivider from "@/components/ui/WaveDivider";
+import { ArrowUpRight } from "lucide-react";
+import { VideoModal } from "@/components/ui/VideoModal";
+
 
 export default function TwoHund() {
   return (
-    <div className="h-full  md:block hidden">
+    <div className="h-full  md:block hidden bg-[#FAF5F1]  ">
       <div className="h-[200vh] w-full  relative overflow-visible">
         {/* Layer 1: Sticky Background Image */}
         <div className="sticky top-0 h-screen w-full  relative overflow-hidden pointer-events-none z-10">
@@ -13,12 +17,12 @@ export default function TwoHund() {
         </div>
 
         {/* Layer 2: ENGINEER + FULL STACK Text - Centered in first 100vh */}
-        <div className="absolute top-0 left-0 w-full h-[100vh] flex flex-col justify-center pointer-events-none ">
+        <div className="absolute top-0 left-0 w-full h-[100vh]  flex flex-col justify-center pointer-events-none ">
           {/* ENGINEER Text - Centered */}
-          <div className="relative text-center">
-            <div className="absolute top-[2.5vw] flex items-center gap-2 z-20 pl-[4.4vh]">
+          <div className="relative text-center ">
+            <div className="absolute top-[2.1vw] flex items-center gap-2 z-20 pl-[3.7vw]">
               <span className="w-[3.6vw] h-[0.29vh] bg-[#EA4E1C]"></span>
-              <span className="text-[0.7vw] font-bold font-dm-sans tracking-[0.25em] uppercase text-[#EA4E1C]">
+              <span className="text-[0.72vw] font-bold font-dm-sans tracking-[0.25em] uppercase text-[#EA4E1C]">
                 FULL STACK
               </span>
             </div>
@@ -31,12 +35,26 @@ export default function TwoHund() {
             >
               ENGINEER
             </h1>
+             
           </div>
+        </div>
+        <div className=" absolute top-160 right-16 flex items-center justify-center   -rotate-3   md:w-[11vw] lg:w-[8.6vw] xl:w-[7.6vw] select-none  p-2 gap-2 ">
+                <VideoModal 
+                  videoUrl="https://youtube.com/watch?v=YOUR_VIDEO_ID"
+                >
+                  <span className="text-[1vw] font-semibold whitespace-nowrap">Watch Intro</span>
+                </VideoModal>
         </div>
 
         {/* Layer 3: Grid - Scrolls up from bottom */}
-        <div className="relative z-30  h-screen w-full pt-20 md:pt-40 overflow-x-hidden">
-          <GridPage />
+        <div className="relative z-30 h-screen  border-b-2 border-t-2 w-full  ">
+          <div className="md:px-5  h-full">
+            
+          
+          </div>
+         <div className="absolute bottom-0 z-40 w-full  ">
+          <WaveDivider color="#EA4E1C" />
+          </div> 
         </div>
       </div>
     </div>
