@@ -42,7 +42,7 @@ export default function TwoHund() {
                 <VideoModal 
                   videoUrl="https://www.youtube.com/watch?v=EiR0EZ56UIs"
                 >
-                  Watch my intro
+                  <span className="text-[1vw] font-semibold whitespace-nowrap">Watch Intro</span>
                 </VideoModal>
         </div>
 
