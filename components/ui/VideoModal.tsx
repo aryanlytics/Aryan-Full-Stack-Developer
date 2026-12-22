@@ -10,6 +10,18 @@ interface VideoModalProps {
   children: React.ReactNode;
 }
 
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    if (media.matches !== matches) setMatches(media.matches);
+    const listener = () => setMatches(media.matches);
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
+  }, [matches, query]);
+  return matches;
+}
+
 function VideoModalContent({ videoUrl, onClose }: { videoUrl: string; onClose: () => void }) {
   const videoId = videoUrl
     .replace("https://www.youtube.com/watch?v=", "")
@@ -29,7 +41,7 @@ function VideoModalContent({ videoUrl, onClose }: { videoUrl: string; onClose: (
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm md:block hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -40,7 +52,7 @@ function VideoModalContent({ videoUrl, onClose }: { videoUrl: string; onClose: (
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 py-3 bg-[#FAF5F1]">
-          <h2 className="text-[#2B2625] font-bold">Watch my intro</h2>
+          <h2 className="text-[#2B2625] font-bold whitespace-nowrap">Watch my intro</h2>
           <button
             onClick={onClose}
             className="p-1 rounded-full bg-[#E3E0DA] text-[#2B2625] hover:bg-[#2B2625]/20 duration-200 transition-colors"
@@ -67,14 +79,15 @@ function VideoModalContent({ videoUrl, onClose }: { videoUrl: string; onClose: (
 
 export function VideoModal({ videoUrl, children }: { videoUrl: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
   return (
     <>
       <button
-        onClick={() => setOpen(true)}
+        onClick={() => isDesktop && setOpen(true)}
         className={cn(
           "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EA4E1C] text-white font-medium",
-          "hover:bg-[#D94218] transition-colors cursor-pointer"
+          "hover:bg-[#D94218] transition-colors cursor-pointer",
         )}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -83,7 +96,7 @@ export function VideoModal({ videoUrl, children }: { videoUrl: string; children:
         {children}
       </button>
 
-      {open && createPortal(
+      {open && isDesktop && createPortal(
         <VideoModalContent videoUrl={videoUrl} onClose={() => setOpen(false)} />,
         document.body
       )}
