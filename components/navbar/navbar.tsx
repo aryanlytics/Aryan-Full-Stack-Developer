@@ -7,14 +7,17 @@ import {
   PencilIcon,
   GitBranchIcon,
   ExternalLinkIcon,
+  FolderGit2,
+  BriefcaseBusiness
 } from "lucide-react";
+import { IconBrandLinkedin, IconBrandGithub, IconBrandWhatsapp } from '@tabler/icons-react';
 import { Dock, DockIcon } from "@/components/ui/floating-dock";
 
 const sacramento = Sacramento({
   subsets: ["latin"],
   weight: ["400"],
 });
-
+<FolderGit2 />
 export default function Navbar() {
   return (
     <div className=" w-full relative md:block hidden">
@@ -38,34 +41,37 @@ export default function Navbar() {
 
       {/* Dock Navigation - bottom */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-        <Dock separatorAfter={3} direction="middle" iconSize={44} iconMagnification={60}>
+        <Dock separatorAfter={5} direction="middle" iconSize={44} iconMagnification={60}>
           <DockIcon href="/" title="Home">
             <HouseIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
           </DockIcon>
-          <DockIcon href="/product" title="Product">
-            <MailIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
+          <DockIcon href="/projects" title="Product">
+            <FolderGit2 className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
+          </DockIcon>
+          <DockIcon href="/experience" title="Product">
+            <BriefcaseBusiness className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
           </DockIcon>
           <DockIcon href="/contact" title="Contact">
-            <PencilIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
+            <MailIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
           </DockIcon>
           <DockIcon
-            href="https://github.com"
+            href="https://github.com/aryanlytics"
             title="GitHub"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <GitBranchIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
+            <IconBrandGithub className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
           </DockIcon>
           <DockIcon
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/muhammadaryan008/"
             title="LinkedIn"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <ExternalLinkIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
+            <IconBrandLinkedin className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
           </DockIcon>
-          <DockIcon href="mailto:" title="Mail">
-            <MailIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
+          <DockIcon href="https://wa.me/+923400407475" title="Whatsapp" target="_blank">
+            <IconBrandWhatsapp className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
           </DockIcon>
         </Dock>
       </div>
