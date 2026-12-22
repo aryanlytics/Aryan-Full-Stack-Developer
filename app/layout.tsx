@@ -67,7 +67,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased box-border`}
     >
       <body
-        className="h-full bg-[#FAFAFA] text-[#000000] md:px-5 lg:px-5 px-1 box-border"
+        className="h-full bg-[#FAF5F1] text-[#000000]  box-border"
         suppressHydrationWarning
       >
         <Preloader />
