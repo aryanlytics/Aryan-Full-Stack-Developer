@@ -38,11 +38,11 @@ export default function TwoHund() {
              
           </div>
         </div>
-        <div className=" absolute top-160 right-16 flex items-center justify-center   -rotate-3   md:w-[11vw] lg:w-[8.6vw] xl:w-[7.6vw] select-none  p-2 gap-2 ">
+        <div className=" absolute top-160 right-20 flex items-center justify-center   -rotate-3   md:w-[11vw] lg:w-[8.6vw] xl:w-[7.6vw] select-none  p-2 gap-2 ">
                 <VideoModal 
-                  videoUrl="https://youtube.com/watch?v=YOUR_VIDEO_ID"
+                  videoUrl="https://www.youtube.com/watch?v=EiR0EZ56UIs"
                 >
-                  <span className="text-[1vw] font-semibold whitespace-nowrap">Watch Intro</span>
+                  Watch my intro
                 </VideoModal>
         </div>
 
