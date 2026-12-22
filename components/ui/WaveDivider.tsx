@@ -1,6 +1,6 @@
 "use client";
 
-export function WaveDivider({ color = "var(--color-cream)" }: { color?: string }) {
+export default function WaveDivider({ color = "var(--color-cream)" }: { color?: string }) {
   return (
     <svg
       width="100%"
