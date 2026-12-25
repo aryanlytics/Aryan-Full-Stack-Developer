@@ -3,6 +3,24 @@ import Mainimg from "@/components/landing-page/mainimage/mainimg";
 import WaveDivider from "@/components/ui/WaveDivider";
 import { ArrowUpRight } from "lucide-react";
 import { VideoModal } from "@/components/ui/VideoModal";
+import About from "../about/about";
+import { Jost, Tangerine } from "next/font/google";
+
+const TangerineFont = Tangerine({
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
+const TangerineFont400 = Tangerine({
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const Jost700Font = Jost({
+  subsets: ["latin"],
+  weight: ["500"],
+});
+
 
 
 export default function TwoHund() {
@@ -35,6 +53,16 @@ export default function TwoHund() {
             >
               ENGINEER
             </h1>
+
+            <div className="z-20 pl-[3.7vw] text-[#2B2625] text-start text-[1.3vw] absolute top-[19vw] left-[] font-medium ">
+              
+              <p className={`${Jost700Font.className} whitespace-nowrap leading-[1.5vw]  `}>
+                Speaking with your <span className={` text-[#EA4E1D] `}>customers,</span> 
+                <br/>
+                Understanding their <span className={` text-[#EA4E1D]`}>issues.</span>
+              </p>
+               
+            </div>
              
           </div>
         </div>
@@ -47,11 +75,8 @@ export default function TwoHund() {
         </div>
 
         {/* Layer 3: Grid - Scrolls up from bottom */}
-        <div className="relative z-30 h-screen  border-b-2 border-t-2 w-full  ">
-          <div className="md:px-5  h-full">
-            
-          
-          </div>
+        <div className="relative z-30 h-screen   w-full  ">
+          <About/>
          <div className="absolute bottom-0 z-40 w-full  ">
           <WaveDivider color="#EA4E1C" />
           </div> 
