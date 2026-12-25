@@ -36,14 +36,14 @@ function VideoModalContent({ videoUrl, onClose }: { videoUrl: string; onClose: (
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2B2625]/80 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Video player"
     >
       <div
-        className="relative w-full max-w-4xl aspect-video bg-[#FAF5F1] rounded-2xl overflow-hidden pb-5 "
+        className="relative w-full max-w-4xl aspect-video bg-[#FAF5F1] border-2 border-[#e46e24] rounded-2xl overflow-hidden pb-5 "
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 py-3 bg-[#FAF5F1]">
@@ -64,7 +64,7 @@ function VideoModalContent({ videoUrl, onClose }: { videoUrl: string; onClose: (
           title="Intro video"
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
-          className="w-[95%] h-[90%] m-auto rounded-2xl bg-black "
+          className="w-[95%] h-[90%] m-auto rounded-2xl bg-[#DDDDDD] border border-[#2B2625] "
           referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>
