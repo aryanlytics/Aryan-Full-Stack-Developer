@@ -14,7 +14,7 @@ export default function Contact() {
         
         <div className=" grid grid-cols-3 relative overflow-hidden gap-[1vw] ">
 
-            <div className=" bg-[#FAF5F1]   flex flex-col justify-start rounded-3xl p-[2.5vw] border border-[#2B2625]/50">
+            <a href="https://github.com/aryanlytics" target="_blank" rel="noopener noreferrer" className=" bg-[#FAF5F1]   flex flex-col justify-start rounded-3xl p-[2.5vw] border border-[#2B2625]/50 cursor-pointer">
                 <div className="flex justify-between">
                     <div className=" bg-[#2B2625] p-[0.6vw] rounded-full">
                         <IconBrandGithub color="#FAF5F1" fill="white"  className="size-[2.3vw]"/>
@@ -26,9 +26,9 @@ export default function Contact() {
                     <h4 className=" text-[1vw] select-none">Public repositories and project code.</h4>
                     <p className="font-serif text-[1.1vw] mt-[2vw] select-none">github.com/aryanlytics</p>
                 </div>
-            </div>
+            </a>
 
-            <div className=" bg-[#2B2625]   flex flex-col justify-start rounded-3xl p-[2.5vw] border border-[#FAF5F1]">
+            <a href="https://linkedin.com/in/muhammadaryan008" target="_blank" rel="noopener noreferrer" className=" bg-[#2B2625]   flex flex-col justify-start rounded-3xl p-[2.5vw] border border-[#FAF5F1] cursor-pointer">
                 <div className="flex justify-between ">
                     
                         <IconBrandLinkedin color="#FAF5F1"  className="size-[3.7vw]"/>
@@ -36,14 +36,14 @@ export default function Contact() {
                     <ArrowUpRight color="#FAF5F1" className="size-[1.5vw]" />
                 </div>
                 <div className=" mt-[3.5vw] text-[#FAF5F1]">
-                    <h1 className="text-[2.2vw] select-none font-bold">Let's connect</h1>
+                    <h1 className="text-[2.2vw] select-none font-bold">Let&apos;s connect</h1>
                     <h4 className="text-[1vw] select-none">Work history, education and certifications.</h4>
                     <p className="font-serif text-[1.1vw] mt-[2vw] select-none">linkedin.com/in/muhammadaryan008</p>
                 </div>
-            </div>
+            </a>
             
 
-            <div className=" bg-[#EA4E1D]   flex flex-col justify-start rounded-3xl p-[2.5vw] border border-[#FAF5F1]">
+            <a href="mailto:aryanlytics@gmail.com" className=" bg-[#EA4E1D]   flex flex-col justify-start rounded-3xl p-[2.5vw] border border-[#FAF5F1] cursor-pointer">
                 <div className="flex justify-between ">
                     <div className="bg-[#FAF5F1] p-[0.6vw] rounded-2xl">
                         <MailIcon className="size-[2.1vw] text-[#EA4E1D]"/>
@@ -55,7 +55,7 @@ export default function Contact() {
                     <h4 className="text-[1vw] select-none">Open to remote, freelance and contract work.</h4>
                     <p className="font-serif text-[1.1vw] mt-[2vw] select-none">aryanlytics@gmail.com</p>
                 </div>
-            </div>
+            </a>
             
 
             
