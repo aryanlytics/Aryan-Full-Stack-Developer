@@ -1,8 +1,8 @@
 export default function Experience() {
   return (
-     <div className="bg-red-200 h-full w-full px-[3.7vw] py-[1.9vw]">
-        <div className="bg-amber-400">
-            <div className="bg-cyan-600 flex text-[1vw] gap-[1vw] ">
+     <div className=" h-full w-full px-[3.7vw] py-[1.9vw]">
+        <div className="">
+            <div className=" flex text-[1vw] gap-[1vw] ">
                 <h6 className="text-white/70 tracking-tighter text-[0.8vw] font-semibold">04</h6>
                 <h6 className="text-[#EA4E1D] tracking-tighter font-bold">EXPERIENCE</h6>
 
