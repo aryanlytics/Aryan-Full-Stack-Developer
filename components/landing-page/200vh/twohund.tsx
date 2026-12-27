@@ -1,7 +1,5 @@
-import GridPage from "@/components/landing-page/grid/grid";
 import Mainimg from "@/components/landing-page/mainimage/mainimg";
 import WaveDivider from "@/components/ui/WaveDivider";
-import { ArrowUpRight } from "lucide-react";
 import { VideoModal } from "@/components/ui/VideoModal";
 import About from "../about/about";
 import { Jost, Tangerine } from "next/font/google";

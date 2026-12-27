@@ -1,3 +1,5 @@
+"use client";
+
 export default function Footer() {
   return (
     <div className="h-full w-full  flex flex-col relative overflow-hidden">
