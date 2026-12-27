@@ -41,7 +41,7 @@ export default function Navbar() {
 
       {/* Dock Navigation - bottom */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-        <Dock separatorAfter={5} direction="middle" iconSize={44} iconMagnification={60}>
+        <Dock separatorAfter={4} direction="middle" iconSize={44} iconMagnification={60}>
           <DockIcon href="/" title="Home">
             <HouseIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
           </DockIcon>
@@ -51,9 +51,7 @@ export default function Navbar() {
           <DockIcon href="/experience" title="Product">
             <BriefcaseBusiness className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
           </DockIcon>
-          <DockIcon href="/contact" title="Contact">
-            <MailIcon className="h-5 w-5 text-neutral-550 dark:text-neutral-550" />
-          </DockIcon>
+          
           <DockIcon
             href="https://github.com/aryanlytics"
             title="GitHub"
