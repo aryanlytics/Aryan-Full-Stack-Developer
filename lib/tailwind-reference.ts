@@ -426,7 +426,7 @@ const flexItems = `
 .flex-grow        { flex-grow: 1; }
 .flex-grow-0      { flex-grow: 0; }
 .flex-shrink      { flex-shrink: 1; }
-.flex-shrink-0    { flex-shrink: 0; }      /* Prevent shrinking (important!) */
+.shrink-0    { flex-shrink: 0; }      /* Prevent shrinking (important!) */
 
 /* BASIS (initial size before grow/shrink) */
 .basis-1/2        { flex-basis: 50%; }
@@ -600,7 +600,7 @@ const stickyFooter = `
 const responsiveNavbar = `
 <nav class="flex items-center justify-between px-4 py-3 bg-white border-b">
   <!-- Logo -->
-  <a href="/" class="flex-shrink-0 text-xl font-bold">Logo</a>
+  <a href="/" class="shrink-0 text-xl font-bold">Logo</a>
   
   <!-- Desktop Links -->
   <div class="hidden md:flex md:items-center md:gap-8">
@@ -633,7 +633,7 @@ const responsiveNavbar = `
 const mediaObject = `
 /* Side by side on desktop, stacked on mobile */
 <div class="flex flex-col md:flex-row gap-6 items-start">
-  <div class="flex-shrink-0 w-full md:w-64">
+  <div class="shrink-0 w-full md:w-64">
     <img src="..." class="rounded-lg" />
   </div>
   <div class="flex-1 min-w-0">
