@@ -17,16 +17,16 @@ export default function Selected() {
                 <h6 className="text-[#EA4E1D] tracking-tighter font-bold">SELECTED WORK</h6>
 
             </div>
-            <h1 className="text-[3.5vw] font-bold text-white">Apps I've worked on.</h1>
+            <h1 className="text-[3.5vw] font-bold text-white">Apps I&apos;ve worked on.</h1>
             {/* Editorial Paragraph */}
               <p className="text-[1vw] text-white/70 font-medium leading-[1.2vw] tracking-tight">
                 I build <span className="font-bold">Talk2Browser</span> that control a user&apos;s actual browser from clicking to autonomous loops,<br /> <span className="font-bold">AI receptionists</span> that pick up when no one&apos;s free, and <span className="font-bold">support chatbots</span> that stay with a customer until the issue is actually resolved.
               </p>
         
-        <div className=" h-full grid md:grid-cols-2 lg:grid-cols-3 grid-rows-2 gap-4 pb-38 pt-6">
+        <div className=" h-full grid grid-cols-3 grid-rows-2 gap-[1vw] pb-[9vw] pt-[1vw] ">
 
             {/**1st */}
-            <div className="bg-[#2B2625] md:col-span-2 lg:col-span-3 rounded-3xl border border-white/70 relative overflow-hidden">
+            <div className="bg-[#2B2625] col-span-3 rounded-3xl border border-white/70 relative overflow-hidden">
                 <div className="flex justify-center items-center h-full gap-[1vw]">
 
 
@@ -38,7 +38,7 @@ export default function Selected() {
                         <h6 className="uppercase text-[0.7vw] font-bold text-white/80">browser automation</h6>
                         <h2 className="text-[3vw] font-bold text-white tracking-tighter">Talk2Browser</h2>
                         <h6 className="text-[1vw] leading-[1.25vw] text-white/90 tracking-tight ">Your browser, completely hands-free. Just speak to it: 
-                            <span className="font-bold"> "Go to Amazon and add a wireless mouse under $30 to my cart," </span> 
+                            <span className="font-bold">&quot;Go to Amazon and add a wireless mouse under $30 to my cart,&quot; </span> 
                             and watch Talk2Browser enter an autonomous loop—clicking, typing, 
                             and navigating tabs until the job is done.
                         </h6>
@@ -119,7 +119,7 @@ export default function Selected() {
                         <h6 className="uppercase text-[0.75vw] font-bold text-[#EA4E1C] tracking-tight">Client requirements listener</h6>
                         <h2 className="text-[2vw] font-semibold text-white tracking-tighter">TalkSpot</h2>
                         <h6 className="text-[0.8vw] leading-[1.25vw] text-white/70 tracking-tight pr-[3vw]">Your browser, completely hands-free. Just speak to it: 
-                            <span className="font-bold"> "Go to Amazon and add a wireless mouse under $30 to my cart </span> 
+                            <span className="font-bold">&quot;Go to Amazon and add a wireless mouse under $30 to my cart&quot; </span> 
                         </h6>  
                         <div className=" mt-[1vw] flex items-center text-white/90 gap-[0.3vw]">
                             <h6 className="border border-[#FAF5F1]/60 inline-block rounded-2xl p-[0.2vw] text-[0.8vw] font-semibold bg-white/10">Next.js</h6>
@@ -175,7 +175,7 @@ export default function Selected() {
                         <h6 className="uppercase text-[0.75vw] font-bold text-[#EA4E1C] tracking-tight">Intelligent Voice Agent</h6>
                         <h2 className="text-[2vw] font-semibold text-white tracking-tighter">AI Receptionist</h2>
                         <h6 className="text-[0.8vw] leading-[1.25vw] text-white/70 tracking-tight pr-[3vw] ">Your browser, completely hands-free. Just speak to it: 
-                            <span className="font-bold"> "Go to Amazon and add a wireless mouse under $30 to my cart </span> 
+                            <span className="font-bold">&quot;Go to Amazon and add a wireless mouse under $30 to my cart&quot; </span> 
                         </h6>  
                         <div className=" mt-[1vw] flex items-center text-white/90 gap-[0.3vw]">
                             <h6 className="border border-[#FAF5F1]/60 inline-block rounded-2xl p-[0.2vw] text-[0.8vw] font-semibold bg-white/10">LiveKit</h6>
@@ -204,7 +204,7 @@ export default function Selected() {
             </div>
 
             {/**4th */}
-            <div className="bg-[#2B2625] rounded-3xl border border-white/70 md:hidden lg:block" >
+            <div className="bg-[#2B2625] rounded-3xl border border-white/70 " >
                 <div className="flex flex-col justify-center h-full ">
 
                      <div className=" w-full h-1/2 p-[0.8vw]  " >
@@ -232,7 +232,7 @@ export default function Selected() {
                         <h6 className="uppercase text-[0.75vw] font-bold text-[#EA4E1C] tracking-tight">Whatsapp Support Agent</h6>
                         <h2 className="text-[2vw] font-semibold text-white tracking-tighter">Whatsapp Support Agent</h2>
                         <h6 className="text-[0.8vw] leading-[1.25vw] text-white/70 tracking-tight pr-[3vw] ">Your browser, completely hands-free. Just speak to it: 
-                            <span className="font-bold"> "Go to Amazon and add a wireless mouse under $30 to my cart </span> 
+                            <span className="font-bold">&quot;Go to Amazon and add a wireless mouse under $30 to my cart&quot; </span> 
                         </h6>  
                         <div className=" mt-[1vw] flex items-center text-white/90 gap-[0.3vw]">
                             <h6 className="border border-[#FAF5F1]/60 inline-block rounded-2xl p-[0.2vw] text-[0.8vw] font-semibold bg-white/10">Next.js</h6>
