@@ -12,31 +12,34 @@ export default function LandingPage() {
     <div className="w-full ">
       <div className="w-full md:block hidden">
         <TwoHund />
-        {/*orange section */}
-        <div className="h-[130vh] bg-[#EA4E1C] ">
-          
-          <Selected />
 
+
+
+        {/*orange section */}
+        <div className="h-[80vw]  bg-[#EA4E1C] ">
+          <Selected />
         </div>
+
+
 
         {/*black section */}
         <div className="h-[120vh] relative bg-[#2B2625] ">
           <div className="absolute top-0  rotate-180 w-full">
             <WaveDivider color="#EA4E1C"/>
           </div>
-
           <Experience />
-
            <div className="absolute bottom-0   w-full">
             <WaveDivider color="#FAF5F1"/>
           </div>
         </div>
         
-        <div className="h-[40vw] relative overflow-hidden bg-[#FAF5F1]">
-          
-          <Contact />
 
+
+        <div className="h-[40vw] relative overflow-hidden bg-[#FAF5F1]">
+          <Contact />
         </div>
+
+        
 
         <div className="h-[25vw] bg-[#EA4E1C] relative overflow-hidden">
           <div className="absolute top-0  rotate-180 w-full">
