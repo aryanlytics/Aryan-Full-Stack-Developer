@@ -10,7 +10,6 @@ function useMediaQuery(query: string) {
     const media = window.matchMedia(query);
     const listener = () => setMatches(media.matches);
     media.addEventListener("change", listener);
-    // Set initial value in a callback to avoid sync setState in effect
     requestAnimationFrame(() => setMatches(media.matches));
     return () => media.removeEventListener("change", listener);
   }, [query]);
