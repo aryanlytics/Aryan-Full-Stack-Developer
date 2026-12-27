@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
   subsets: ["latin"],
+  style:"italic",
   weight: ["400"], // Instrument Serif requires a weight
 });
 
@@ -85,7 +86,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${manrope.variable} h-full antialiased box-border`}
     >
       <body
-        className="h-full bg-[#FAF5F1] text-[#000000]  box-border"
+        className=" h-full bg-[#FAF5F1] text-[#000000]  box-border"
         suppressHydrationWarning
       >
         <Preloader />
