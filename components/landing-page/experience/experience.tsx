@@ -1,19 +1,12 @@
 export default function Experience() {
   return (
-     <div className=" h-full w-full px-[3.7vw] py-[1.9vw]">
-        <div className="">
-            <div className=" flex text-[1vw] gap-[1vw] ">
-                <h6 className="text-white/70 tracking-tighter text-[0.8vw] font-semibold">04</h6>
-                <h6 className="text-[#EA4E1D] tracking-tighter font-bold">EXPERIENCE</h6>
+    <div className=" h-full w-full px-[3.7vw]  ">
 
-            </div>
-            <h1 className="text-[3.5vw] font-bold text-white">Where I&apos;ve worked on.</h1>
-            {/* Editorial Paragraph */}
-              <p className="text-xs md:text-[13px] lg:text-[15px] text-white font-medium leading-relaxed lg:leading-[1.3] tracking-tight">
-                I build <span className="font-bold">Talk2Browser</span> that control a user&apos;s actual browser from clicking to autonomous loops,<br /> <span className="font-bold">AI receptionists</span> that pick up when no one&apos;s free, and <span className="font-bold">support chatbots</span> that stay with a customer until the issue is actually resolved.
-              </p>
-        </div>
-      
+      <div className=" flex gap-[1vw] pt-[12vh] pointer-events-none select-none">
+        <h6 className="text-[#FAF5F1] tracking-tighter text-[0.8vw] font-manrope font-bold ">04</h6>
+        <h6 className="text-[#EA4E1D] tracking-tighter text-[8vw] font-bold font-manrope leading-[6.5vw] ">Work Experience</h6>
+      </div>
+        <p className="pl-[3.86vw]  select-none text-[#FAF5F1] text-[1vw] uppercase font-manrope font-semibold inline-block  pointer-events-none">Where I&apos;ve worked so far.</p>
     </div>
   );
 }
