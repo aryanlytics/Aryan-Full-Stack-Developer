@@ -1,4 +1,5 @@
 "use client";
+import { IconPlayerPlay } from '@tabler/icons-react';
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -84,9 +85,7 @@ export function VideoModal({ videoUrl, children }: { videoUrl: string; children:
           "hover:bg-[#D94218] transition-colors cursor-pointer",
         )}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
-        </svg>
+        <IconPlayerPlay  stroke={2} className='size-[1.4vw]' />
         {children}
       </button>
 
