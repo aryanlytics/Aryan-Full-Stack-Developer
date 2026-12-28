@@ -16,14 +16,14 @@ export default function LandingPage() {
 
 
         {/*orange section */}
-        <div className="h-[80vw]  bg-[#EA4E1C] ">
+        <div className="h-[80vw] bg-[#EA4E1C] ">
           <Selected />
         </div>
 
 
 
         {/*black section */}
-        <div className="h-[120vh] relative bg-[#2B2625] ">
+        <div className="h-[120vh] relative bg-[#2B2625]  ">
           <div className="absolute top-0  rotate-180 w-full">
             <WaveDivider color="#EA4E1C"/>
           </div>
@@ -39,7 +39,7 @@ export default function LandingPage() {
           <Contact />
         </div>
 
-        
+
 
         <div className="h-[25vw] bg-[#EA4E1C] relative overflow-hidden">
           <div className="absolute top-0  rotate-180 w-full">
