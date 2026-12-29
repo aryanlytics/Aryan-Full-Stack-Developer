@@ -81,11 +81,11 @@ export function VideoModal({ videoUrl, children }: { videoUrl: string; children:
       <button
         onClick={() => isDesktop && setOpen(true)}
         className={cn(
-          "inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#EA4E1C] text-white font-medium",
+          "inline-flex items-center gap-[0.5vw] p-[0.5vw]  rounded-md bg-[#EA4E1C] text-white font-medium",
           "hover:bg-[#D94218] transition-colors cursor-pointer",
         )}
       >
-        <IconPlayerPlay  stroke={2} className='size-[1.4vw]' />
+        <IconPlayerPlay fill='white' stroke={2} className='size-[1.4vw]' />
         {children}
       </button>
 
