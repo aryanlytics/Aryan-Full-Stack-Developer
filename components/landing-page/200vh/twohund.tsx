@@ -44,17 +44,17 @@ export default function TwoHund() {
               </h1>
             </div>
              
-            <div className=" absolute top-[21vw] right-[5vw] flex items-center justify-center   -rotate-3   ">
+          </div>
+        </div>
+            <div className=" absolute top-[70vh] right-[5vw] flex items-center justify-center   -rotate-3   ">
               <VideoModal 
                 videoUrl="https://www.youtube.com/watch?v=EiR0EZ56UIs"
-              >
+            >
                   <span className="text-[1vw] font-bold font-manrope whitespace-nowrap">
                     Watch Intro
                   </span>
               </VideoModal>
             </div>
-          </div>
-        </div>
 
         {/* Layer 3: Grid - Scrolls up from bottom */}
         <div className="relative z-30 h-screen   w-full  ">
