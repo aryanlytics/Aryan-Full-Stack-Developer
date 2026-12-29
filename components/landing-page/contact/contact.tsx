@@ -11,7 +11,7 @@ export default function Contact() {
                 <h6 className="text-black/70 tracking-tighter text-[0.9vw] font-bold font-manrope">05</h6>
                 <h6 className="text-[#EA4E1D] tracking-tighter text-[8vw] font-bold font-manrope leading-[6.5vw]">Contact</h6>
             </div>   
-            <p className="pl-[2.4vw] leading-[1.2vw]  select-none text-[#2B2625] text-[1vw]  font-manrope font-semibold inline-block  pointer-events-none">Every great solution starts with a conversation. <br /> Let&apos;s start one.</p>
+            <p className="pl-[3vw] leading-[1.2vw]  select-none text-[#2B2625] text-[1vw]  font-manrope font-semibold inline-block  pointer-events-none">Every great solution starts with a conversation. <br /> Let&apos;s start one.</p>
                 
         </div>
         
