@@ -42,15 +42,17 @@ export default function TwoHund() {
                 FULL STACK
               </span>
             </div>
-            <h1 className=" text-[19.9vw] font-black tracking-tighter text-[#EA4E1C] leading-none select-none">
+            <h1 className=" text-[19.9vw] font-sans font-black tracking-tighter text-[#EA4E1C] leading-none select-none">
               ENGINEER
             </h1>
             <h1
-              className="z-20 absolute inset-0 text-[19.9vw] font-black tracking-tighter text-transparent leading-none select-none text-center"
+              className="z-20 absolute inset-0 text-[19.9vw] font-sans font-black tracking-tighter text-transparent leading-none select-none text-center"
               style={{ WebkitTextStroke: "2px #EA4E1C" }}
             >
               ENGINEER
             </h1>
+
+
 
             
              
