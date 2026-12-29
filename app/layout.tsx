@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, JetBrains_Mono, Manrope, Google_Sans } from "next/font/google";
 import "./globals.css";
 import Preloader from "@/components/preloador/Preloader";
 import Navbar from "@/components/navbar/navbar";
