@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif, JetBrains_Mono, Manrope, Google_Sans } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, JetBrains_Mono, Manrope, Google_Sans, DM_Sans, Caveat } from "next/font/google";
 import "./globals.css";
 import Preloader from "@/components/preloador/Preloader";
 import Navbar from "@/components/navbar/navbar";
@@ -31,6 +31,27 @@ const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: "variable",
+});
+
+const googleSans = Google_Sans({
+  variable: "--font-google-sans",
+  subsets: ["latin"],
+  weight: "variable",
+  adjustFontFallback: false,
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: "variable",
+  adjustFontFallback: false,
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: "variable",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -83,7 +104,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${manrope.variable} h-full antialiased box-border`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${manrope.variable} ${googleSans.variable} ${dmSans.variable} ${caveat.variable} h-full antialiased box-border`}
     >
       <body
         className=" h-full bg-[#FAF5F1] text-[#000000]  box-border"
