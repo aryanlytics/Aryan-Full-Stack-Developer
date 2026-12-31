@@ -10,11 +10,11 @@ import About from "../about/about";
 
 export default function TwoHund() {
   return (
-    <div className="h-full  md:block hidden bg-[#FAF5F1] ">
+    <div className="h-full  md:block hidden bg-[#FFFFFF]/70 select-none ">
       <div className="h-[200vh] w-full  relative overflow-visible">
         {/* Layer 1: Sticky Background Image */}
         <div className="sticky top-0 h-screen w-full  relative overflow-hidden pointer-events-none z-10">
-          <div className="absolute inset-0 w-fullh-full pt-[2vw]">
+          <div className="absolute inset-0 w-fullh-full pt-[2vmin]">
             <Mainimg />
           </div>
         </div>
@@ -38,23 +38,23 @@ export default function TwoHund() {
             >
               ENGINEER
             </h1>
-            <div className=" absolute top-[19vw] font-caveat left-0 pl-[3.7vw]  flex   z-10">
-              <h1 className="text-[2.5vw] font-bold tracking-tighter   text-left leading-none  text-[#EA4E1C]">
-                Building software is one thing.<br/> Making it work in the real world<br /> is <span className="text-[#EA4E1C] font-caveat">another.</span>
+            <div className=" absolute top-[19vw]   left-0 pl-[3.7vw] flex   z-10">
+              <h1 className="text-[2vw] font-dm font-bold tracking-tighter mix-blend-difference   text-left leading-none  text-[#2B2625]/65">
+                Building software is one thing.<br/> Making it work in the real world<br /> is <span className="text-[#EA4E1C] text-[2.1vw] font-caveat">another.</span>
               </h1>
             </div>
              
           </div>
         </div>
-            <div className=" absolute top-[70vh] right-[5vw] flex items-center justify-center   -rotate-3   ">
+        <div className=" absolute top-[70vh] right-[5vw] flex items-center justify-center hover:rotate-0  transition-all duration-300 ease-in-out   -rotate-5  z-20 ">
               <VideoModal 
                 videoUrl="https://www.youtube.com/watch?v=EiR0EZ56UIs"
             >
-                  <span className="text-[1vw] font-bold font-manrope whitespace-nowrap">
-                    Watch Intro
+                  <span className="text-[1.5vw] font-caveat font-bold  whitespace-nowrap">
+                    Watch My Intro
                   </span>
               </VideoModal>
-            </div>
+        </div>
 
         {/* Layer 3: Grid - Scrolls up from bottom */}
         <div className="relative z-30 h-screen   w-full  ">
