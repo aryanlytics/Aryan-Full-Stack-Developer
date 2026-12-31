@@ -27,7 +27,7 @@ export default function Navbar() {
       {/* THE LOGO */}
       <div className="fixed top-2 left-4 pointer-events-none z-150 mix-blend-difference">
         <h1
-          className={`${sacramento.className} text-[1.5vw] transition-all duration-200 text-white tracking-tight`}
+          className={`${sacramento.className} text-[1.8vw] transition-all duration-200 text-white tracking-tight`}
         >
           Aryan
         </h1>
