@@ -2,7 +2,7 @@ import Image from "next/image";
 import DynamicSystems from "@/components/dynamic/DynamicSystems";
 export default function Mainimg () {
   return (
-    <div className="relative w-full h-screen">
+    <div className="relative w-full h-screen select-none">
       <DynamicSystems />
       <Image
         fill
