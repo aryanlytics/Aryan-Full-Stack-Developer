@@ -11,7 +11,7 @@ const embedUrl4 = `https://www.youtube-nocookie.com/embed/8eO3oytgQBU`
 
 export default function Selected() {
   return (
-    <div className=" h-full w-full px-[3.7vw] py-[1vw] items-center">
+    <div className=" h-full w-full px-[3.7vw] py-[1vw] items-center select-none">
         
             <div className="flex text-[1vw] gap-[1vw] bg-[#FAF5F1] rounded-2xl px-1 h-[1.4vw] w-[13vw] ">
                 <h6 className="tracking-tighter text-[0.8vw] font-semibold  rounded-full px-[0.1vw] font-manrope text-black/70 text-center">03</h6>
@@ -20,11 +20,11 @@ export default function Selected() {
             </div>
             <h1 className="text-[3vw] font-bold text-[#FAF5F1] font-manrope tracking-tighter">Apps I&apos;ve worked on.</h1>
             {/* Editorial Paragraph */}
-              <p className="text-[1vw] text-[#FAF5F1] font-medium font-manrope leading-[1.2vw] tracking-tight">
-                I build <span className="font-bold">Talk2Browser</span> that control a user&apos;s actual browser from clicking to autonomous loops,<br /> <span className="font-bold">AI receptionists</span> that pick up when no one&apos;s free, and <span className="font-bold">support chatbots</span> that stay with a customer until the issue is actually resolved.
-              </p>
+            <p className="text-[1vw] text-[#FAF5F1] font-medium font-manrope leading-[1.2vw] tracking-tight">
+                AI-powered tools for real-world tasks: browsing the web, answering calls and solving customer problems.
+            </p>
         
-        <div className=" h-full grid grid-cols-3 grid-rows-2 gap-[1vw] pb-[11vw] pt-[1vw] ">
+        <div className=" h-full grid grid-cols-3 grid-rows-2 gap-[1vw] pb-[9vw] pt-[1vw] ">
 
             {/**1st */}
             <div className="bg-[#FAF5F1] col-span-3 rounded-3xl border border-[#2B2625]/30 relative overflow-hidden">
