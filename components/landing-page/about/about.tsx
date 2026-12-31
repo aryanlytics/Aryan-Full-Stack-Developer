@@ -4,25 +4,16 @@ export default function About() {
 
 
   return (
-    <div className="md:px-13  h-full  flex relative ">
-      <div className="w-[25vw] h-[95vh] bg-amber-60">
-        {/* <div className=" aspect-square relative">
-        <Image 
-          src="/images/muhammad-aryan-profile.png" 
-          alt="Muhammad Aryan" 
-          fill
-          className="object-contain object-center rounded-full bg-[#C3B9B1]/60 border border-[#2B2625] p-1 grayscale-75"
-          /> 
-        </div>
-          */}
-          
+    <div className="  h-full  relative bg-blue-400 ">
+      
+
+      <div className=" bg-emerald-400 h-full w-full px-[3.7vw] relative flex justify-center py-[1vw]">
+        <h1 className="text-[#E74D1E] uppercase tracking-tighter font-medium text-[4.5vw] leading-[0.9] font-manrope  h-fit text-center bg-lime-300 ">Hey, this is <br /> <span className="font-caveat">Aryan</span></h1>
 
       </div>
 
 
-
-
-      <div className="absolute right-[3.7vw] bottom-25 grid-cols-2 grid-rows-2 grid w-[22vw] h-[30vh]  gap-[0.5vw] ">
+     {/* <div className="absolute right-[3.7vw] bottom-12 grid-cols-2 grid-rows-2 grid w-[22vw] h-[30vh]  gap-[0.5vw] ">
         <div className="bg-[#FAF5F1] border-[#E74D1E] border rounded-xl flex flex-col  items-start p-2">
           <h3 className="uppercase text-[0.6vw] tracking-tighter font-semibold">Client</h3>
           <div className="pt-[1vw]">
@@ -56,7 +47,7 @@ export default function About() {
         </div>
         
         
-      </div>
+      </div> */}
       
     </div>
   );
