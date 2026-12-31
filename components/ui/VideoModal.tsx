@@ -1,5 +1,6 @@
 "use client";
 import { IconPlayerPlay } from '@tabler/icons-react';
+import Image from 'next/image';
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -81,12 +82,25 @@ export function VideoModal({ videoUrl, children }: { videoUrl: string; children:
       <button
         onClick={() => isDesktop && setOpen(true)}
         className={cn(
-          "inline-flex items-center gap-[0.5vw] p-[0.5vw]  rounded-md bg-[#EA4E1C] text-white font-medium",
-          "hover:bg-[#D94218] transition-colors cursor-pointer",
+          "flex flex-col items-center gap-[0.2vw] p-[0.3vw]  rounded-md bg-[#939190] text-white border border-[#FAF5F1]/70 font-medium z-60",
+          " cursor-pointer",
         )}
       >
-        <IconPlayerPlay fill='white' stroke={2} className='size-[1.4vw]' />
+        <div className='bg-[#000000] border border-[#FAF5F1]/70 rounded-md w-[15vw] h-[17vh] relative'>
+          <Image src="/images/muhammad-aryan-profile.png" 
+            alt="muhammad-aryan"
+            className='object-contain object-center grayscale' 
+            fill 
+            priority
+            />
+            <IconPlayerPlay fill='#FAF5F1' stroke={0} className='size-[1.8vw] hover:size-[2vw] bg-[#FAF5F1]/40 border-1 border-[#FAF5F1]/70 rounded-full absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%]' />
+        </div>
+
+        
+
+        
         {children}
+        
       </button>
 
       {open && isDesktop && createPortal(
