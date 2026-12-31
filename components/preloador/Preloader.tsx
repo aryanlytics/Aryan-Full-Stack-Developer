@@ -68,7 +68,7 @@ export default function Preloader() {
           {columns.map((col) => (
             <motion.div
               key={col.id}
-              className="h-full flex-1 bg-[#f64720] border-b border-r border-b-white/180 border-r-white/20 last:border-r-0"
+              className="h-full flex-1 bg-[#FF2F01] border-b border-r border-b-white/180 border-r-white/20 last:border-r-0"
               exit={{
                 y: "-100%",
                 transition: {
@@ -106,7 +106,7 @@ export default function Preloader() {
                 duration={1}
                 className={`${MontserratFont.className} absolute text-[12px]  md:text-2xl md:ml-90 md:mt-28 mt-10 ml-39 tracking-tight whitespace-nowrap`}
               >
-                Full Stack Developer
+                Full Stack Engineer
               </TextAnimate>
             </div>
           </motion.div>
