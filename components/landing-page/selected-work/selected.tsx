@@ -18,7 +18,7 @@ export default function Selected() {
                 <h6 className="text-[#EA4E1D] tracking-tighter font-manrope font-black">SELECTED WORK</h6>
 
             </div>
-            <h1 className="text-[3vw] font-bold text-[#FAF5F1] font-manrope tracking-tighter">Apps I&apos;ve worked on.</h1>
+            <h1 className="text-[3vw] font-bold text-[#FAF5F1] font-manrope tracking-tighter">Apps I&apos;ve built.</h1>
             {/* Editorial Paragraph */}
             <p className="text-[1vw] text-[#FAF5F1] font-medium font-manrope leading-[1.2vw] tracking-tight">
                 AI-powered tools for real-world tasks: browsing the web, answering calls and solving customer problems.
