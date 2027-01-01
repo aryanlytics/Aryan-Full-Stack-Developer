@@ -1,8 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif, JetBrains_Mono, Manrope, Google_Sans, DM_Sans, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Preloader from "@/components/preloador/Preloader";
 import Navbar from "@/components/navbar/navbar";
+
+const breakFont = localFont({
+  src: "./fonts/local/Break.ttf",
+  variable: "--font-break",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -104,7 +110,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${manrope.variable} ${googleSans.variable} ${dmSans.variable} ${caveat.variable} h-full antialiased box-border`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${manrope.variable} ${googleSans.variable} ${dmSans.variable} ${caveat.variable} ${breakFont.variable} h-full antialiased box-border`}
     >
       <body
         className=" h-full bg-[#FAF5F1] text-[#000000]  box-border"
