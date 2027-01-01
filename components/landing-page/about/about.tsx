@@ -4,14 +4,22 @@ export default function About() {
 
 
   return (
-    <div className="  h-full  relative bg-blue-400 ">
+    <div className=" h-full  relative  overflow-hidden">
       
 
-      <div className=" bg-emerald-400 h-full w-full px-[3.7vw] relative flex justify-center py-[1vw]">
-        <h1 className="text-[#E74D1E] uppercase tracking-tighter font-medium text-[4.5vw] leading-[0.9] font-manrope  h-fit text-center bg-lime-300 ">Hey, this is <br /> <span className="font-caveat">Aryan</span></h1>
-
+      <div className="   px-[3.7vw] w-fit mx-auto  relative flex justify-center py-[1vw]">
+        <h1 className="text-[#E74D1E] uppercase tracking-tighter font-medium font-manrope text-[5vw]  leading-[0.9] h-fit  ">
+           
+          <span className="font-break">
+            Aryan
+          </span> 
+        </h1>
       </div>
 
+
+        <h3 className=" absolute top-[9vw] left-1/2 text-[#E74D1E] -translate-x-1/2  -translate-y-1/2 tracking-tighter uppercase text-center  font-semibold font-manrope text-[1.5vw] leading-none ">
+        i&apos;m Full-Stack Engineer based <br />  in Pakistan with over 2+ years <br /> of freelance experience 
+        </h3>
 
      {/* <div className="absolute right-[3.7vw] bottom-12 grid-cols-2 grid-rows-2 grid w-[22vw] h-[30vh]  gap-[0.5vw] ">
         <div className="bg-[#FAF5F1] border-[#E74D1E] border rounded-xl flex flex-col  items-start p-2">
